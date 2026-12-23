@@ -97,4 +97,8 @@ enum WebApiError {
 
     HardwareBase = 12000,
     HardwarePinMappingLength,
+
+    ModbusBase = 13000,
+    ModbusClients,
+    ModbusUnitId,
 };

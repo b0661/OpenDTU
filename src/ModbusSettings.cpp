@@ -46,11 +46,15 @@ ModbusLogPrint modbusLog;
 
 
 ModbusSettingsClass::ModbusSettingsClass()
+    : _controlLoopTask(1 * TASK_SECOND, TASK_FOREVER, &OpenDTUTotalControlLoop)
 {
 }
 
-void ModbusSettingsClass::init()
+void ModbusSettingsClass::init(Scheduler& scheduler)
 {
+    scheduler.addTask(_controlLoopTask);
+    _controlLoopTask.enable();
+
     // Set Modbus logging to OpenDTU MessageOutput
     LOGDEVICE = &modbusLog;
 
@@ -67,7 +71,14 @@ void ModbusSettingsClass::startTCP()
         // Define server(s)
         ModbusTCPServer.registerWorker(config.Modbus.IDDTUPro, READ_HOLD_REGISTER, &DTUPro);
         ModbusTCPServer.registerWorker(config.Modbus.IDTotal, READ_HOLD_REGISTER, &OpenDTUTotal);
+        ModbusTCPServer.registerWorker(config.Modbus.IDTotal, WRITE_MULT_REGISTERS, &OpenDTUTotalWrite);
         ModbusTCPServer.registerWorker(config.Modbus.IDMeter, READ_HOLD_REGISTER, &OpenDTUMeter);
+
+        _registeredIds = {
+            static_cast<uint8_t>(config.Modbus.IDDTUPro),
+            static_cast<uint8_t>(config.Modbus.IDTotal),
+            static_cast<uint8_t>(config.Modbus.IDMeter),
+        };
 
         // Start
         ModbusTCPServer.start(Configuration.get().Modbus.Port, config.Modbus.Clients, 20000);
@@ -77,15 +88,14 @@ void ModbusSettingsClass::startTCP()
 // Stop servers(s)
 void ModbusSettingsClass::stopTCP()
 {
-    const CONFIG_T& config = Configuration.get();
-
     if (ModbusTCPServer.isRunning()) {
         ModbusTCPServer.stop();
     }
 
-    ModbusTCPServer.unregisterWorker(config.Modbus.IDDTUPro);
-    ModbusTCPServer.unregisterWorker(config.Modbus.IDTotal);
-    ModbusTCPServer.unregisterWorker(config.Modbus.IDMeter);
+    for (const auto id : _registeredIds) {
+        ModbusTCPServer.unregisterWorker(id);
+    }
+    _registeredIds.clear();
 }
 
 void ModbusSettingsClass::performConfig()

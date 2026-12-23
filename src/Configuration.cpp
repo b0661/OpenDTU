@@ -79,6 +79,7 @@ bool ConfigurationClass::write()
     modbus["id_dtupro"] = config.Modbus.IDDTUPro;
     modbus["id_total"] = config.Modbus.IDTotal;
     modbus["id_meter"] = config.Modbus.IDMeter;
+    modbus["power_limit_enabled"] = config.Modbus.PowerLimitEnabled;
 
     JsonObject mqtt = doc["mqtt"].to<JsonObject>();
     mqtt["enabled"] = config.Mqtt.Enabled;
@@ -153,6 +154,8 @@ bool ConfigurationClass::write()
         inv["command_enable"] = config.Inverter[i].Command_Enable;
         inv["command_enable_night"] = config.Inverter[i].Command_Enable_Night;
         inv["reachable_threshold"] = config.Inverter[i].ReachableThreshold;
+        inv["phase"] = config.Inverter[i].Phase;
+        inv["max_power"] = config.Inverter[i].MaxPower;
         inv["zero_runtime"] = config.Inverter[i].ZeroRuntimeDataIfUnrechable;
         inv["zero_day"] = config.Inverter[i].ZeroYieldDayOnMidnight;
         inv["clear_eventlog"] = config.Inverter[i].ClearEventlogOnMidnight;
@@ -276,6 +279,7 @@ bool ConfigurationClass::read()
     config.Modbus.IDDTUPro = modbus["id_dtupro"] | MODBUS_ID_DTUPRO;
     config.Modbus.IDTotal = modbus["id_total"] | MODBUS_ID_TOTAL;
     config.Modbus.IDMeter = modbus["id_meter"] | MODBUS_ID_METER;
+    config.Modbus.PowerLimitEnabled = modbus["power_limit_enabled"] | MODBUS_POWER_LIMIT_ENABLED;
 
     JsonObject mqtt = doc["mqtt"];
     config.Mqtt.Enabled = mqtt["enabled"] | MQTT_ENABLED;
@@ -351,6 +355,8 @@ bool ConfigurationClass::read()
         config.Inverter[i].Command_Enable = inv["command_enable"] | true;
         config.Inverter[i].Command_Enable_Night = inv["command_enable_night"] | true;
         config.Inverter[i].ReachableThreshold = inv["reachable_threshold"] | REACHABLE_THRESHOLD;
+        config.Inverter[i].Phase = inv["phase"] | INVERTER_PHASE;
+        config.Inverter[i].MaxPower = inv["max_power"] | 0;
         config.Inverter[i].ZeroRuntimeDataIfUnrechable = inv["zero_runtime"] | false;
         config.Inverter[i].ZeroYieldDayOnMidnight = inv["zero_day"] | false;
         config.Inverter[i].ClearEventlogOnMidnight = inv["clear_eventlog"] | false;
@@ -526,6 +532,8 @@ void ConfigurationClass::deleteInverterById(const uint8_t id)
     config.Inverter[id].Command_Enable = true;
     config.Inverter[id].Command_Enable_Night = true;
     config.Inverter[id].ReachableThreshold = REACHABLE_THRESHOLD;
+    config.Inverter[id].Phase = INVERTER_PHASE;
+    config.Inverter[id].MaxPower = 0;
     config.Inverter[id].ZeroRuntimeDataIfUnrechable = false;
     config.Inverter[id].ZeroYieldDayOnMidnight = false;
     config.Inverter[id].YieldDayCorrection = false;

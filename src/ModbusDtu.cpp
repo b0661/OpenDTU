@@ -52,14 +52,11 @@ uint16_t ModbusDTUMessage::addFloatAsDecimalFixedPoint16(const float_t &val, con
 }
 
 uint16_t ModbusDTUMessage::addString(const char * const str, const size_t length, const size_t reg_offset) {
-    // Check if the position is within the bounds of the string
-    size_t offset = reg_offset * sizeof(uint16_t);
-    if (offset + sizeof(uint16_t) <= length) {
-        // Reinterpret the memory at position 'offset' as uint16_t
-        std::memcpy(&value.val_u16, str + offset, sizeof(uint16_t));
-    } else {
-        value.val_u16 = 0;
-    }
+    // The first character goes to the high byte, positions behind the string are 0
+    const size_t offset = reg_offset * sizeof(uint16_t);
+    const uint8_t high = offset < length ? str[offset] : 0;
+    const uint8_t low = offset + 1 < length ? str[offset + 1] : 0;
+    value.val_u16 = (high << 8) | low;
 
     add(value.val_u16);
     return value.val_u16;
@@ -95,26 +92,17 @@ uint16_t ModbusDTUMessage::addUInt64(const uint64_t val, const size_t reg_offset
 }
 
 uint16_t ModbusDTUMessage::addUInt64AsHexString(const uint64_t val, const size_t reg_offset) {
-    // Check if value is already converted to hex string
-    if (val != value.val_u64) {
-        snprintf(&conv.u64_hex_str[0], sizeof(conv.u64_hex_str), "%0x%08x",
-                (static_cast<uint32_t>((val >> 32) & 0xFFFFFFFFUL)),
-                (static_cast<uint32_t>(val & 0xFFFFFFFFUL)));
-        // mark conversion
-        value.val_u64 = val;
-    }
+    snprintf(&conv.u64_hex_str[0], sizeof(conv.u64_hex_str), "%0x%08x",
+            (static_cast<uint32_t>((val >> 32) & 0xFFFFFFFFUL)),
+            (static_cast<uint32_t>(val & 0xFFFFFFFFUL)));
 
-    return addString(&conv.u64_hex_str[0], sizeof(conv.u64_hex_str), reg_offset);
+    return addString(&conv.u64_hex_str[0], strlen(conv.u64_hex_str), reg_offset);
 }
 
 uint16_t ModbusDTUMessage::addIPAddressAsString(const IPAddress val, const size_t reg_offset) {
-    // Check if value is already converted to hex string
-    if (val != value.val_ip) {
-        String str(val.toString());
-        std::memcpy(&conv.ip_str, str.c_str(), std::min(sizeof(conv.ip_str), str.length()));
-        // mark conversion
-        value.val_ip = val;
-    }
+    const String str(val.toString());
+    std::memset(&conv.ip_str, 0, sizeof(conv.ip_str));
+    std::memcpy(&conv.ip_str, str.c_str(), std::min<size_t>(sizeof(conv.ip_str), str.length()));
 
     return addString(&conv.ip_str[0], sizeof(conv.ip_str), reg_offset);
 }

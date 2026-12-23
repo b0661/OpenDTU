@@ -123,7 +123,9 @@
         "10002": "Authentification réussie !",
         "11001": "@:apiresponse.2001",
         "11002": "@:apiresponse.5004",
-        "12001": "Le profil doit comporter entre 1 et {max} caractères !"
+        "12001": "Le profil doit comporter entre 1 et {max} caractères !",
+        "13001": "Le nombre de clients doit être compris entre {min} et {max} !",
+        "13002": "Les ID doivent être des nombres différents compris entre {min} et {max} !"
     },
     "home": {
         "LiveData": "Données en direct",
@@ -352,7 +354,30 @@
         "Clients": "Nombre maximum de clients Modbus TCP",
         "IDDTUPro": "ID pour l'ensemble de données DTUPro",
         "IDTotal": "ID pour OpenDTU Inverter (SunSpec) comme agrégation de tous les onduleurs enregistrés",
-        "IDMeter": "ID pour OpenDTU Compteur (SunSpec) pour tous les onduleurs enregistrés"
+        "IDMeter": "ID pour OpenDTU Compteur (SunSpec) pour tous les onduleurs enregistrés",
+        "TotalSummary": "Onduleur OpenDTU (SunSpec)",
+        "ActiveClients": "Clients connectés",
+        "Model": "Modèle d'onduleur SunSpec",
+        "ModelSingle": "111 (monophasé)",
+        "ModelThree": "113 (triphasé)",
+        "RatedPower": "Puissance nominale",
+        "Trackers": "Entrées DC (modèle 160)",
+        "Energy": "Compteur d'énergie",
+        "EnergyValid": "valide",
+        "EnergyInvalid": "en attente de tous les onduleurs",
+        "LastRequest": "Dernière requête de lecture",
+        "Never": "jamais",
+        "SecondsAgo": "il y a {n} s",
+        "LimitSummary": "Limitation de puissance via Modbus",
+        "LimitAllowed": "Limitation de puissance",
+        "LimitAllowedYes": "autorisée",
+        "LimitAllowedNo": "non autorisée",
+        "LimitState": "Limitation",
+        "LimitActive": "active",
+        "LimitInactive": "inactive",
+        "LimitValue": "Valeur limite",
+        "LimitTimeout": "Délai d'expiration",
+        "LimitLastWrite": "Dernière écriture de la limite"
     },
     "mqttinfo": {
         "MqttInformation": "MQTT Information",
@@ -515,7 +540,9 @@
         "Clients": "@:modbusinfo.Clients",
         "IDDTUPro": "@:modbusinfo.IDDTUPro",
         "IDTotal": "@:modbusinfo.IDTotal",
-        "IDMeter": "@:modbusinfo.IDMeter"
+        "IDMeter": "@:modbusinfo.IDMeter",
+        "PowerLimit": "Autoriser la limitation de puissance via Modbus",
+        "PowerLimitHint": "Modbus TCP n'est pas authentifié. Tout appareil du réseau peut alors réduire la puissance des onduleurs."
     },
     "mqttadmin": {
         "MqttSettings": "Paramètres MQTT",
@@ -595,6 +622,8 @@
         "StringYtOffset": "Décalage du rendement total de la ligne {num} :",
         "StringYtOffsetHint": "Ce décalage est appliqué à la valeur de rendement total lue sur le variateur. Il peut être utilisé pour mettre le rendement total du variateur à zéro si un variateur usagé est utilisé.",
         "InverterHint": "*) Entrez le W<sub>p</sub> du canal pour calculer l'irradiation.",
+        "GridPhase": "Phase du réseau",
+        "GridPhaseHint": "Phase sur laquelle un onduleur monophasé injecte. Utilisée pour l'onduleur SunSpec de Modbus TCP ; les onduleurs triphasés indiquent eux-mêmes leurs phases.",
         "ReachableThreshold": "Reachable Threshold:",
         "ReachableThresholdHint": "Defines how many requests are allowed to fail until the inverter is treated is not reachable.",
         "ZeroRuntime": "Zero runtime data",

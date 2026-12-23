@@ -53,6 +53,13 @@ ModbusMessage DTUPro(ModbusMessage request) {
     // read # of words from request
     request.get(4, words);
 
+    if (words == 0 || words > 125) {
+        // Not a valid read request
+        ModbusMessage error;
+        error.setError(request.getServerID(), request.getFunctionCode(), ILLEGAL_DATA_VALUE);
+        return error;
+    }
+
     uint16_t response_size = words * 2 + 6;
     ModbusDTUMessage response(response_size);     // The Modbus message we are going to give back
 
@@ -245,7 +252,7 @@ ModbusMessage DTUPro(ModbusMessage request) {
                 case 10 ... 11:
                     // Total Production (Wh) - uint32
                     val = response.addUInt32(
-                        static_cast<uint16_t>(statistics->getChannelFieldValue(TYPE_DC, channels[chan_idx].chan, FLD_YT) * 1000),
+                        static_cast<uint32_t>(statistics->getChannelFieldValue(TYPE_DC, channels[chan_idx].chan, FLD_YT) * 1000),
                         reg_idx - 10);
                     break;
                 case 12:
