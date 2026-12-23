@@ -123,7 +123,9 @@
         "10002": "Authentication successful!",
         "11001": "@:apiresponse.2001",
         "11002": "@:apiresponse.5004",
-        "12001": "Profile name must between 1 and {max} characters long!"
+        "12001": "Profile name must between 1 and {max} characters long!",
+        "13001": "Number of clients must be between {min} and {max}!",
+        "13002": "IDs must be different numbers between {min} and {max}!"
     },
     "home": {
         "LiveData": "Live Data",
@@ -352,7 +354,30 @@
         "Clients": "Maximum number of Modbus TCP clients",
         "IDDTUPro": "ID for DTUPro dataset",
         "IDTotal": "ID for OpenDTU Inverter (SunSpec) as aggregation of all registered inverters",
-        "IDMeter": "ID for OpenDTU Meter (SunSpec) for all registered inverters"
+        "IDMeter": "ID for OpenDTU Meter (SunSpec) for all registered inverters",
+        "TotalSummary": "OpenDTU Inverter (SunSpec)",
+        "ActiveClients": "Connected clients",
+        "Model": "SunSpec inverter model",
+        "ModelSingle": "111 (single-phase)",
+        "ModelThree": "113 (three-phase)",
+        "RatedPower": "Rated power",
+        "Trackers": "DC inputs (model 160)",
+        "Energy": "Energy counter",
+        "EnergyValid": "valid",
+        "EnergyInvalid": "waiting for all inverters",
+        "LastRequest": "Last read request",
+        "Never": "never",
+        "SecondsAgo": "{n} s ago",
+        "LimitSummary": "Power limit via Modbus",
+        "LimitAllowed": "Power limiting",
+        "LimitAllowedYes": "allowed",
+        "LimitAllowedNo": "not allowed",
+        "LimitState": "Limit",
+        "LimitActive": "active",
+        "LimitInactive": "not active",
+        "LimitValue": "Limit value",
+        "LimitTimeout": "Timeout",
+        "LimitLastWrite": "Last write of the limit"
     },
     "mqttinfo": {
         "MqttInformation": "MQTT Information",
@@ -515,7 +540,9 @@
         "Clients": "@:modbusinfo.Clients",
         "IDDTUPro": "@:modbusinfo.IDDTUPro",
         "IDTotal": "@:modbusinfo.IDTotal",
-        "IDMeter": "@:modbusinfo.IDMeter"
+        "IDMeter": "@:modbusinfo.IDMeter",
+        "PowerLimit": "Allow power limiting via Modbus",
+        "PowerLimitHint": "Modbus TCP is not authenticated. Any device in the network can then reduce the power of the inverters."
     },
     "mqttadmin": {
         "MqttSettings": "MQTT Settings",
@@ -595,6 +622,8 @@
         "StringYtOffset": "Yield total offset string {num}:",
         "StringYtOffsetHint": "This offset is applied the read yield total value from the inverter. This can be used to set the yield total of the inverter to zero if a used inverter is used. But you can still try polling data.",
         "InverterHint": "*) Enter the W<sub>p</sub> of the channel to calculate irradiation.",
+        "GridPhase": "Grid phase",
+        "GridPhaseHint": "Phase a single-phase inverter feeds into. Used for the SunSpec inverter of Modbus TCP; three-phase inverters report their phases themselves.",
         "ReachableThreshold": "Reachable Threshold",
         "ReachableThresholdHint": "Defines how many requests are allowed to fail until the inverter is treated is not reachable.",
         "ZeroRuntime": "Zero runtime data",
